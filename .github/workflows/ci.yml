@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install plotting dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Sweep and plot
+        if: matrix.build_type == 'Release'
+        run: BUILD_DIR=build OUT_DIR=results bash scripts/run_sweep.sh
+      - name: Verify artifacts
+        if: matrix.build_type == 'Release'
+        run: test -s assets/temp_curve.png && test -s assets/latency_percentiles.png && test -s assets/core_heatmap.png && test -s results/results.csv

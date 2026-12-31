@@ -1,0 +1,5 @@
+/build/
+/results/
+/assets/*.png
+__pycache__/
+*.py[cod]
