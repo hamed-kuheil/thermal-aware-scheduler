@@ -1,5 +1,7 @@
 <div align="center">
 
+  <img src="assets/banner.png" alt="Thermal-Aware Task Scheduler Banner" width="100%" />
+
 # 🔥 Thermal-Aware Task Scheduler
 
 ### C++17 OS Scheduling Simulator · RC Thermal Dynamics · Reproducible Benchmarks

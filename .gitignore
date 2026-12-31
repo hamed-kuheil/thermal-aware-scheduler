@@ -1,5 +1,6 @@
 /build/
 /results/
 /assets/*.png
+!/assets/banner.png
 __pycache__/
 *.py[cod]
